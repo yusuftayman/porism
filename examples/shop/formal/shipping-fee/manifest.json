@@ -1,0 +1,72 @@
+{
+  "schema": "formal-manifest@1",
+  "component": "shipping-fee",
+  "kind": "rule-table",
+  "model_owner": "UNASSIGNED",
+  "owns": [
+    "src/shippingFee.js"
+  ],
+  "rules": [
+    {
+      "id": "R1-domestic-standard-fee",
+      "status": "holds",
+      "ticket": null,
+      "tests": [
+        {
+          "file": "test/formal/shippingFee.table.spec.js",
+          "title": "R1-domestic-standard-fee: every row"
+        }
+      ]
+    },
+    {
+      "id": "R2-free-from-threshold",
+      "status": "violated",
+      "ticket": null,
+      "tests": [
+        {
+          "file": "test/formal/shippingFee.table.spec.js",
+          "title": "R2-free-from-threshold: every row"
+        }
+      ]
+    },
+    {
+      "id": "R3-members-ship-free-domestic",
+      "status": "holds",
+      "ticket": null,
+      "tests": [
+        {
+          "file": "test/formal/shippingFee.table.spec.js",
+          "title": "R3-members-ship-free-domestic: every row"
+        }
+      ]
+    },
+    {
+      "id": "R4-international-flat-fee",
+      "status": "holds",
+      "ticket": null,
+      "tests": [
+        {
+          "file": "test/formal/shippingFee.table.spec.js",
+          "title": "R4-international-flat-fee: every row"
+        }
+      ]
+    }
+  ],
+  "goals": [],
+  "negative_controls": [],
+  "tables": [
+    {
+      "file": "shipping-fee.json",
+      "spec": "test/formal/shippingFee.table.spec.js"
+    }
+  ],
+  "obligations": [],
+  "allowed_skips": [
+    {
+      "id": "R2-free-from-threshold",
+      "reason": "Example bug kept on purpose to show a known violation; there is no issue tracker for the example.",
+      "owner": "example",
+      "ticket": null
+    }
+  ]
+}

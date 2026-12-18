@@ -1,0 +1,42 @@
+{
+  "schema": "formal-manifest@1",
+  "component": "checkout",
+  "kind": "tla",
+  "model_owner": "UNASSIGNED",
+  "model_files": ["Checkout.tla", "configs/*.cfg"],
+  "result_file": "tlc-result.json",
+  "owns": ["src/checkout.js"],
+  "rules": [
+    {
+      "id": "P1-no-duplicate-order",
+      "property": "NoDuplicateOrder",
+      "status": "violated",
+      "ticket": null,
+      "tests": [{ "file": "test/formal/checkout.model.spec.js", "title": "P1-no-duplicate-order: a retry after a lost response creates no second order" }]
+    },
+    {
+      "id": "P2-success-only-after-order",
+      "property": "SuccessOnlyAfterOrder",
+      "status": "holds",
+      "ticket": null,
+      "tests": [{ "file": "test/formal/checkout.model.spec.js", "title": "P2-success-only-after-order" }]
+    }
+  ],
+  "goals": [
+    { "id": "G1-order-placed", "config": "configs/goal-G1.cfg", "trace": "traces/goal-G1.json",
+      "test": { "file": "test/formal/checkout.model.spec.js", "title": "G1-order-placed" } },
+    { "id": "G2-retry-placed", "config": "configs/goal-G2.cfg", "trace": "traces/goal-G2.json",
+      "test": { "file": "test/formal/checkout.model.spec.js", "title": "G2-retry-placed" } },
+    { "id": "G3-gives-up", "config": "configs/goal-G3.cfg", "trace": "traces/goal-G3.json",
+      "test": { "file": "test/formal/checkout.model.spec.js", "title": "G3-gives-up" } }
+  ],
+  "negative_controls": [
+    { "id": "NC1-success-on-send", "config": "configs/nc1-success-on-send.cfg", "must_violate": "SuccessOnlyAfterOrder" },
+    { "id": "NC2-server-ignores-key", "config": "configs/nc2-server-ignores-key.cfg", "must_violate": "NoDuplicateOrder" }
+  ],
+  "tables": [],
+  "obligations": [{ "id": "V1", "file": "verify.md" }],
+  "allowed_skips": [
+    { "id": "P1-no-duplicate-order", "reason": "Example bug kept on purpose to show a known violation; there is no issue tracker for the example.", "owner": "example", "ticket": null }
+  ]
+}

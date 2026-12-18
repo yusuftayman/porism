@@ -1,0 +1,108 @@
+{
+  "schema": "tlc-trace@1",
+  "model": "Checkout",
+  "config": "configs/goal-G3.cfg",
+  "violated": "GoalGivesUp",
+  "states": [
+    {
+      "step": 1,
+      "action": "Init",
+      "vars": {
+        "attempts": 0,
+        "orders": 0,
+        "ui": "idle",
+        "wire": "none"
+      }
+    },
+    {
+      "step": 2,
+      "action": "Send",
+      "vars": {
+        "attempts": 1,
+        "orders": 0,
+        "ui": "submitting",
+        "wire": "sent"
+      }
+    },
+    {
+      "step": 3,
+      "action": "ServerFails",
+      "vars": {
+        "attempts": 1,
+        "orders": 0,
+        "ui": "submitting",
+        "wire": "failed"
+      }
+    },
+    {
+      "step": 4,
+      "action": "ReceiveError",
+      "vars": {
+        "attempts": 1,
+        "orders": 0,
+        "ui": "submitting",
+        "wire": "none"
+      }
+    },
+    {
+      "step": 5,
+      "action": "Send",
+      "vars": {
+        "attempts": 2,
+        "orders": 0,
+        "ui": "submitting",
+        "wire": "sent"
+      }
+    },
+    {
+      "step": 6,
+      "action": "ServerFails",
+      "vars": {
+        "attempts": 2,
+        "orders": 0,
+        "ui": "submitting",
+        "wire": "failed"
+      }
+    },
+    {
+      "step": 7,
+      "action": "ReceiveError",
+      "vars": {
+        "attempts": 2,
+        "orders": 0,
+        "ui": "submitting",
+        "wire": "none"
+      }
+    },
+    {
+      "step": 8,
+      "action": "Send",
+      "vars": {
+        "attempts": 3,
+        "orders": 0,
+        "ui": "submitting",
+        "wire": "sent"
+      }
+    },
+    {
+      "step": 9,
+      "action": "ServerFails",
+      "vars": {
+        "attempts": 3,
+        "orders": 0,
+        "ui": "submitting",
+        "wire": "failed"
+      }
+    },
+    {
+      "step": 10,
+      "action": "ReceiveError",
+      "vars": {
+        "attempts": 3,
+        "orders": 0,
+        "ui": "error",
+        "wire": "none"
+      }
+    }
+  ]
+}

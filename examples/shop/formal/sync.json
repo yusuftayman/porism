@@ -1,0 +1,4 @@
+{
+  "base": "origin/main",
+  "behaviour": ["^src/.+\\.js$"]
+}

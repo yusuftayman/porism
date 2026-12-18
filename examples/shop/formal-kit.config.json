@@ -1,0 +1,81 @@
+{
+  "repoName": "shop",
+  "pilot": "/path/to/shop-formal-pilot",
+  "slots": "/path/to/shop-formal-slots",
+  "scratch": "/tmp/formal-kit/shop",
+  "workspaceScratch": "/path/to/your/claude/working/dir/.formal-kit-run",
+  "srcDir": "src",
+  "base": {
+    "ref": "origin/main",
+    "label": "main"
+  },
+  "slice": {
+    "budgetLines": 5500,
+    "maxFiles": 30,
+    "extensions": [
+      ".js"
+    ],
+    "exclude": "\\.d\\.ts$"
+  },
+  "slotLinks": [
+    "node_modules"
+  ],
+  "tools": {
+    "tlaJar": "/path/to/tla2tools.jar",
+    "elanBin": "/path/to/.elan/bin"
+  },
+  "templates": "/path/to/porism/examples/shop",
+  "profile": {
+    "about": "A small online shop in JavaScript (ES modules); the checkout page and the cart call it",
+    "forbidden": "Never start the dev server, never call a real payment provider, never run end-to-end tests.",
+    "sortForbidden": "Never start the dev server.",
+    "conventions": "Code style: four-space indent, single quotes, arrow functions, a final newline in every file; no comments unless a constraint the code cannot show.",
+    "tests": {
+      "rules": "Vitest 5 (vitest.config.js: include test/**/*.spec.js). A model spec imports the real module from src/ and drives it with every table row or every trace of the model; fakes stand in only for network calls.",
+      "layout": "git ls-files test: Vitest specs under test/, formal specs under test/formal/",
+      "newSpecs": "under test/formal/ (named <module>.table.spec.js, <module>.model.spec.js or <module>.property.spec.js)",
+      "specPlacement": "under test/formal/, named after the module in src/ it tests",
+      "specRegex": "^test/formal/(?!model-sync\\.spec\\.js$).+\\.(table|model|property)\\.spec\\.js$",
+      "formalSpecDir": "test/formal",
+      "syncSpec": "test/formal/model-sync.spec.js",
+      "knownViolation": "it.fails",
+      "runCmd": "npx vitest run {specs}",
+      "lintCmd": "for f in {specs}; do node --check \"$f\" || exit 1; done",
+      "partialRunNote": "",
+      "cachePaths": []
+    },
+    "usage": {
+      "callers": "the checkout page and the cart page",
+      "stored": "orders and coupon codes as the services store them",
+      "inputs": "cart items, coupon codes as typed, subtotals, membership",
+      "outputs": "the order request sent to the order service, the fee and the validity shown to the shopper",
+      "expectationsExample": "for example the checkout page showing success only with an order id",
+      "expectedSource": ""
+    },
+    "research": {
+      "history": {
+        "since": "18 months ago",
+        "ticketPattern": "#[0-9]+",
+        "issues": null,
+        "view": null,
+        "docs": [
+          "README.md"
+        ]
+      },
+      "consumers": {
+        "subject": "the shop modules",
+        "repos": []
+      },
+      "tools": ""
+    },
+    "inventory": {
+      "ruleWho": "a shopper or the order service",
+      "ruleExamples": "\"A retry never creates a second order\" or \"Shipping is free from a subtotal of 50\"",
+      "reliedOnBy": "a shopper or the order service",
+      "componentExamples": "the checkout flow, the coupon normaliser, the shipping fee",
+      "mergeExample": "for example a flow, its validator and its request builder",
+      "sharedModules": "none",
+      "riskOrder": "money first (orders, fees), then what a shopper types"
+    }
+  }
+}

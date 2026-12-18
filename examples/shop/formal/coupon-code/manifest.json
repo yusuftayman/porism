@@ -1,0 +1,83 @@
+{
+  "schema": "formal-manifest@1",
+  "component": "coupon-code",
+  "kind": "lean",
+  "model_owner": "UNASSIGNED",
+  "model_files": [
+    "CouponCode.lean",
+    "CouponCode/*.lean",
+    "Main.lean",
+    "lakefile.toml",
+    "lean-toolchain"
+  ],
+  "result_file": "lean-result.json",
+  "owns": [
+    "src/couponCode.js"
+  ],
+  "rules": [
+    {
+      "id": "R1-normalize-idempotent",
+      "property": "r1_idempotent_bounded",
+      "status": "holds",
+      "ticket": null,
+      "tests": [
+        {
+          "file": "test/formal/couponCode.table.spec.js",
+          "title": "normalises like the model"
+        },
+        {
+          "file": "test/formal/couponCode.property.spec.js",
+          "title": "R1-normalize-idempotent: normalising twice"
+        }
+      ]
+    },
+    {
+      "id": "R2-separators-ignored",
+      "property": "r2_separators_ignored_bounded",
+      "status": "holds",
+      "ticket": null,
+      "tests": [
+        {
+          "file": "test/formal/couponCode.table.spec.js",
+          "title": "R2-separators-ignored"
+        },
+        {
+          "file": "test/formal/couponCode.property.spec.js",
+          "title": "R2-separators-ignored: a separator anywhere"
+        }
+      ]
+    },
+    {
+      "id": "R3-valid-is-normal",
+      "property": "r3_valid_is_normal_bounded",
+      "status": "holds",
+      "ticket": null,
+      "tests": [
+        {
+          "file": "test/formal/couponCode.table.spec.js",
+          "title": "accepts exactly the codes the model accepts"
+        }
+      ]
+    }
+  ],
+  "goals": [],
+  "negative_controls": [
+    {
+      "id": "NC1-keep-dash",
+      "theorem": "nc1_keep_dash_breaks_r2"
+    }
+  ],
+  "tables": [
+    {
+      "file": "tables/coupon.json",
+      "spec": "test/formal/couponCode.table.spec.js"
+    }
+  ],
+  "obligations": [
+    {
+      "id": "V1",
+      "file": "verify.md"
+    }
+  ],
+  "allowed_skips": []
+}

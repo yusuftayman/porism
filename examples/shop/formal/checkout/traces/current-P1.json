@@ -1,0 +1,78 @@
+{
+  "schema": "tlc-trace@1",
+  "model": "Checkout",
+  "config": "configs/current-P1.cfg",
+  "violated": "NoDuplicateOrder",
+  "states": [
+    {
+      "step": 1,
+      "action": "Init",
+      "vars": {
+        "attempts": 0,
+        "orders": 0,
+        "ui": "idle",
+        "wire": "none"
+      }
+    },
+    {
+      "step": 2,
+      "action": "Send",
+      "vars": {
+        "attempts": 1,
+        "orders": 0,
+        "ui": "submitting",
+        "wire": "sent"
+      }
+    },
+    {
+      "step": 3,
+      "action": "ServerCreates",
+      "vars": {
+        "attempts": 1,
+        "orders": 1,
+        "ui": "submitting",
+        "wire": "created"
+      }
+    },
+    {
+      "step": 4,
+      "action": "ResponseLost",
+      "vars": {
+        "attempts": 1,
+        "orders": 1,
+        "ui": "submitting",
+        "wire": "lost"
+      }
+    },
+    {
+      "step": 5,
+      "action": "ReceiveError",
+      "vars": {
+        "attempts": 1,
+        "orders": 1,
+        "ui": "submitting",
+        "wire": "none"
+      }
+    },
+    {
+      "step": 6,
+      "action": "Send",
+      "vars": {
+        "attempts": 2,
+        "orders": 1,
+        "ui": "submitting",
+        "wire": "sent"
+      }
+    },
+    {
+      "step": 7,
+      "action": "ServerCreates",
+      "vars": {
+        "attempts": 2,
+        "orders": 2,
+        "ui": "submitting",
+        "wire": "created"
+      }
+    }
+  ]
+}

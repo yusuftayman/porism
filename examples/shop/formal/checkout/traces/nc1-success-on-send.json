@@ -1,0 +1,28 @@
+{
+  "schema": "tlc-trace@1",
+  "model": "Checkout",
+  "config": "configs/nc1-success-on-send.cfg",
+  "violated": "SuccessOnlyAfterOrder",
+  "states": [
+    {
+      "step": 1,
+      "action": "Init",
+      "vars": {
+        "attempts": 0,
+        "orders": 0,
+        "ui": "idle",
+        "wire": "none"
+      }
+    },
+    {
+      "step": 2,
+      "action": "Send",
+      "vars": {
+        "attempts": 1,
+        "orders": 0,
+        "ui": "success",
+        "wire": "sent"
+      }
+    }
+  ]
+}

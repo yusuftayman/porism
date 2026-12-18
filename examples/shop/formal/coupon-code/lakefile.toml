@@ -1,0 +1,9 @@
+name = "CouponCode"
+defaultTargets = ["CouponCode", "tables"]
+
+[[lean_lib]]
+name = "CouponCode"
+
+[[lean_exe]]
+name = "tables"
+root = "Main"

@@ -1,0 +1,17 @@
+{
+  "schema": "tlc-result@1",
+  "model": "Checkout",
+  "model_sha256": "5fb31174fa0e3f4a0cdb436fe21c84389c049bd9ee3b73a380f52e1c87b238be",
+  "tool": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)",
+  "checked_at": "2026-12-18T13:32:33Z",
+  "configs": [
+    { "config": "configs/current-P1.cfg", "role": "current", "expected": "violation", "expected_property": "NoDuplicateOrder", "actual": "violation", "actual_property": "NoDuplicateOrder", "distinct_states": 13, "trace": "traces/current-P1.json", "trace_sha256": "08a247527fbddaf0b384203838f498f63959d59b4265b108af443f20f95e6a5b" },
+    { "config": "configs/current-P2.cfg", "role": "current", "expected": "pass", "expected_property": null, "actual": "pass", "actual_property": null, "distinct_states": 40, "trace": null, "trace_sha256": null },
+    { "config": "configs/fixed.cfg", "role": "must-hold", "expected": "pass", "expected_property": null, "actual": "pass", "actual_property": null, "distinct_states": 26, "trace": null, "trace_sha256": null },
+    { "config": "configs/nc1-success-on-send.cfg", "role": "negative-control", "expected": "violation", "expected_property": "SuccessOnlyAfterOrder", "actual": "violation", "actual_property": "SuccessOnlyAfterOrder", "distinct_states": 2, "trace": "traces/nc1-success-on-send.json", "trace_sha256": "116082e862ef8d7b98be3bb3193ae2fee6ca702694f73481636b6b5df4b330d4" },
+    { "config": "configs/nc2-server-ignores-key.cfg", "role": "negative-control", "expected": "violation", "expected_property": "NoDuplicateOrder", "actual": "violation", "actual_property": "NoDuplicateOrder", "distinct_states": 13, "trace": "traces/nc2-server-ignores-key.json", "trace_sha256": "fc09d2f3e60027a0b1c26879db6d6346d6a6d74d082526e8bcdbf745620b2179" },
+    { "config": "configs/goal-G1.cfg", "role": "goal", "expected": "violation", "expected_property": "GoalOrderPlaced", "actual": "violation", "actual_property": "GoalOrderPlaced", "distinct_states": 6, "trace": "traces/goal-G1.json", "trace_sha256": "7428d4cae494f18554ced51a3b7b0512e47a53051c0353fd82e3aaef9228dc0d" },
+    { "config": "configs/goal-G2.cfg", "role": "goal", "expected": "violation", "expected_property": "GoalRetryPlaced", "actual": "violation", "actual_property": "GoalRetryPlaced", "distinct_states": 16, "trace": "traces/goal-G2.json", "trace_sha256": "6b4319b77862cf3a5e34d96000815cca5992ae2378bb0a23cf9ed5f681c01689" },
+    { "config": "configs/goal-G3.cfg", "role": "goal", "expected": "violation", "expected_property": "GoalGivesUp", "actual": "violation", "actual_property": "GoalGivesUp", "distinct_states": 31, "trace": "traces/goal-G3.json", "trace_sha256": "b00bdb75d55feed7ec747de34840d99a0483cfaf4e9fa117e655253063649bbf" }
+  ]
+}

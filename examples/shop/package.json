@@ -1,0 +1,14 @@
+{
+  "name": "shop-example",
+  "private": true,
+  "type": "module",
+  "description": "A tiny shop used as the worked example and the templates of the porism kit",
+  "scripts": {
+    "test": "vitest run",
+    "formal:check": "node formal/tools/model-sync.mjs check"
+  },
+  "devDependencies": {
+    "fast-check": "5.0.1",
+    "vitest": "5.1.2"
+  }
+}

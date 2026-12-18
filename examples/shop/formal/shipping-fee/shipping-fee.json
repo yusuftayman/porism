@@ -1,0 +1,23 @@
+{
+  "schema": "rule-table@1",
+  "component": "shipping-fee",
+  "source": "hand: the shop's shipping policy (README of the example): free domestic shipping from a subtotal of 50, always free for members; international 15, members 10",
+  "rules": {
+    "R1-domestic-standard-fee": "A domestic order below the threshold pays 5.",
+    "R2-free-from-threshold": "A domestic order with a subtotal of 50 or more ships free.",
+    "R3-members-ship-free-domestic": "Members ship domestic orders free at any subtotal.",
+    "R4-international-flat-fee": "International orders pay 15, members 10, at any subtotal."
+  },
+  "rows": [
+    { "id": "domestic-0", "rule": "R1-domestic-standard-fee", "input": { "destination": "domestic", "subtotal": 0, "member": false }, "expected": { "fee": 5 } },
+    { "id": "domestic-49", "rule": "R1-domestic-standard-fee", "input": { "destination": "domestic", "subtotal": 49, "member": false }, "expected": { "fee": 5 } },
+    { "id": "domestic-50", "rule": "R2-free-from-threshold", "input": { "destination": "domestic", "subtotal": 50, "member": false }, "expected": { "fee": 0 },
+      "known_violation": { "ticket": null, "finding": "src/shippingFee.js:14 compares with > instead of >=, so exactly 50 pays 5" } },
+    { "id": "domestic-51", "rule": "R2-free-from-threshold", "input": { "destination": "domestic", "subtotal": 51, "member": false }, "expected": { "fee": 0 } },
+    { "id": "member-0", "rule": "R3-members-ship-free-domestic", "input": { "destination": "domestic", "subtotal": 0, "member": true }, "expected": { "fee": 0 } },
+    { "id": "member-50", "rule": "R3-members-ship-free-domestic", "input": { "destination": "domestic", "subtotal": 50, "member": true }, "expected": { "fee": 0 } },
+    { "id": "international-0", "rule": "R4-international-flat-fee", "input": { "destination": "international", "subtotal": 0, "member": false }, "expected": { "fee": 15 } },
+    { "id": "international-50", "rule": "R4-international-flat-fee", "input": { "destination": "international", "subtotal": 50, "member": false }, "expected": { "fee": 15 } },
+    { "id": "international-member-50", "rule": "R4-international-flat-fee", "input": { "destination": "international", "subtotal": 50, "member": true }, "expected": { "fee": 10 } }
+  ]
+}

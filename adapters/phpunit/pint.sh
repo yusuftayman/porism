@@ -1,0 +1,3 @@
+#!/bin/sh
+# Checks style of the named files with Pint in --test mode. usage: pint.sh <files>...
+FORMAL_TOOL=pint exec sh "$(dirname "$0")/phpunit.sh" --test "$@"

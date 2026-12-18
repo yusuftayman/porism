@@ -1,0 +1,41 @@
+{
+  "schema": "lean-result@1",
+  "model": "CouponCode",
+  "model_sha256": "762c4ddb48bd4a9817d4f1eb90555799c62880ffc21e8159c6255bc47487cb99",
+  "tool": "Lean 4.34.1",
+  "checked_at": "2026-12-18T13:32:37Z",
+  "build": "ok",
+  "theorems": [
+    {
+      "name": "r1_idempotent_bounded",
+      "kind": "decide",
+      "rule": "R1-normalize-idempotent",
+      "status": "ok"
+    },
+    {
+      "name": "r2_separators_ignored_bounded",
+      "kind": "decide",
+      "rule": "R2-separators-ignored",
+      "status": "ok"
+    },
+    {
+      "name": "r3_valid_is_normal_bounded",
+      "kind": "decide",
+      "rule": "R3-valid-is-normal",
+      "status": "ok"
+    },
+    {
+      "name": "nc1_keep_dash_breaks_r2",
+      "kind": "decide",
+      "rule": "NC1-keep-dash",
+      "status": "ok"
+    }
+  ],
+  "negative_controls": [
+    {
+      "id": "NC1-keep-dash",
+      "theorem": "nc1_keep_dash_breaks_r2",
+      "status": "ok"
+    }
+  ]
+}

@@ -1,0 +1,1467 @@
+{
+  "schema": "formal-table@1",
+  "component": "coupon-code",
+  "generated_by": "lake exe tables coupon",
+  "model_sha256": "762c4ddb48bd4a9817d4f1eb90555799c62880ffc21e8159c6255bc47487cb99",
+  "rows_sha256": "517703ce464523a635bfbd4d0215e6dcd5af5434bcb8950d95f6e52430ff9dc1",
+  "rows": [
+    {
+      "id": "row-0",
+      "rule": "R2-separators-ignored",
+      "input": "",
+      "expected": {
+        "normalized": "",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-1",
+      "rule": "R2-separators-ignored",
+      "input": "a",
+      "expected": {
+        "normalized": "A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-2",
+      "rule": "R2-separators-ignored",
+      "input": "B",
+      "expected": {
+        "normalized": "B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-3",
+      "rule": "R2-separators-ignored",
+      "input": "7",
+      "expected": {
+        "normalized": "7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-4",
+      "rule": "R2-separators-ignored",
+      "input": " ",
+      "expected": {
+        "normalized": "",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-5",
+      "rule": "R2-separators-ignored",
+      "input": "-",
+      "expected": {
+        "normalized": "",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-6",
+      "rule": "R2-separators-ignored",
+      "input": "aa",
+      "expected": {
+        "normalized": "AA",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-7",
+      "rule": "R2-separators-ignored",
+      "input": "aB",
+      "expected": {
+        "normalized": "AB",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-8",
+      "rule": "R2-separators-ignored",
+      "input": "a7",
+      "expected": {
+        "normalized": "A7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-9",
+      "rule": "R2-separators-ignored",
+      "input": "a ",
+      "expected": {
+        "normalized": "A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-10",
+      "rule": "R2-separators-ignored",
+      "input": "a-",
+      "expected": {
+        "normalized": "A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-11",
+      "rule": "R2-separators-ignored",
+      "input": "Ba",
+      "expected": {
+        "normalized": "BA",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-12",
+      "rule": "R2-separators-ignored",
+      "input": "BB",
+      "expected": {
+        "normalized": "BB",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-13",
+      "rule": "R2-separators-ignored",
+      "input": "B7",
+      "expected": {
+        "normalized": "B7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-14",
+      "rule": "R2-separators-ignored",
+      "input": "B ",
+      "expected": {
+        "normalized": "B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-15",
+      "rule": "R2-separators-ignored",
+      "input": "B-",
+      "expected": {
+        "normalized": "B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-16",
+      "rule": "R2-separators-ignored",
+      "input": "7a",
+      "expected": {
+        "normalized": "7A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-17",
+      "rule": "R2-separators-ignored",
+      "input": "7B",
+      "expected": {
+        "normalized": "7B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-18",
+      "rule": "R2-separators-ignored",
+      "input": "77",
+      "expected": {
+        "normalized": "77",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-19",
+      "rule": "R2-separators-ignored",
+      "input": "7 ",
+      "expected": {
+        "normalized": "7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-20",
+      "rule": "R2-separators-ignored",
+      "input": "7-",
+      "expected": {
+        "normalized": "7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-21",
+      "rule": "R2-separators-ignored",
+      "input": " a",
+      "expected": {
+        "normalized": "A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-22",
+      "rule": "R2-separators-ignored",
+      "input": " B",
+      "expected": {
+        "normalized": "B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-23",
+      "rule": "R2-separators-ignored",
+      "input": " 7",
+      "expected": {
+        "normalized": "7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-24",
+      "rule": "R2-separators-ignored",
+      "input": "  ",
+      "expected": {
+        "normalized": "",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-25",
+      "rule": "R2-separators-ignored",
+      "input": " -",
+      "expected": {
+        "normalized": "",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-26",
+      "rule": "R2-separators-ignored",
+      "input": "-a",
+      "expected": {
+        "normalized": "A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-27",
+      "rule": "R2-separators-ignored",
+      "input": "-B",
+      "expected": {
+        "normalized": "B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-28",
+      "rule": "R2-separators-ignored",
+      "input": "-7",
+      "expected": {
+        "normalized": "7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-29",
+      "rule": "R2-separators-ignored",
+      "input": "- ",
+      "expected": {
+        "normalized": "",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-30",
+      "rule": "R2-separators-ignored",
+      "input": "--",
+      "expected": {
+        "normalized": "",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-31",
+      "rule": "R2-separators-ignored",
+      "input": "aaa",
+      "expected": {
+        "normalized": "AAA",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-32",
+      "rule": "R2-separators-ignored",
+      "input": "aaB",
+      "expected": {
+        "normalized": "AAB",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-33",
+      "rule": "R2-separators-ignored",
+      "input": "aa7",
+      "expected": {
+        "normalized": "AA7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-34",
+      "rule": "R2-separators-ignored",
+      "input": "aa ",
+      "expected": {
+        "normalized": "AA",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-35",
+      "rule": "R2-separators-ignored",
+      "input": "aa-",
+      "expected": {
+        "normalized": "AA",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-36",
+      "rule": "R2-separators-ignored",
+      "input": "aBa",
+      "expected": {
+        "normalized": "ABA",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-37",
+      "rule": "R2-separators-ignored",
+      "input": "aBB",
+      "expected": {
+        "normalized": "ABB",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-38",
+      "rule": "R2-separators-ignored",
+      "input": "aB7",
+      "expected": {
+        "normalized": "AB7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-39",
+      "rule": "R2-separators-ignored",
+      "input": "aB ",
+      "expected": {
+        "normalized": "AB",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-40",
+      "rule": "R2-separators-ignored",
+      "input": "aB-",
+      "expected": {
+        "normalized": "AB",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-41",
+      "rule": "R2-separators-ignored",
+      "input": "a7a",
+      "expected": {
+        "normalized": "A7A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-42",
+      "rule": "R2-separators-ignored",
+      "input": "a7B",
+      "expected": {
+        "normalized": "A7B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-43",
+      "rule": "R2-separators-ignored",
+      "input": "a77",
+      "expected": {
+        "normalized": "A77",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-44",
+      "rule": "R2-separators-ignored",
+      "input": "a7 ",
+      "expected": {
+        "normalized": "A7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-45",
+      "rule": "R2-separators-ignored",
+      "input": "a7-",
+      "expected": {
+        "normalized": "A7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-46",
+      "rule": "R2-separators-ignored",
+      "input": "a a",
+      "expected": {
+        "normalized": "AA",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-47",
+      "rule": "R2-separators-ignored",
+      "input": "a B",
+      "expected": {
+        "normalized": "AB",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-48",
+      "rule": "R2-separators-ignored",
+      "input": "a 7",
+      "expected": {
+        "normalized": "A7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-49",
+      "rule": "R2-separators-ignored",
+      "input": "a  ",
+      "expected": {
+        "normalized": "A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-50",
+      "rule": "R2-separators-ignored",
+      "input": "a -",
+      "expected": {
+        "normalized": "A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-51",
+      "rule": "R2-separators-ignored",
+      "input": "a-a",
+      "expected": {
+        "normalized": "AA",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-52",
+      "rule": "R2-separators-ignored",
+      "input": "a-B",
+      "expected": {
+        "normalized": "AB",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-53",
+      "rule": "R2-separators-ignored",
+      "input": "a-7",
+      "expected": {
+        "normalized": "A7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-54",
+      "rule": "R2-separators-ignored",
+      "input": "a- ",
+      "expected": {
+        "normalized": "A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-55",
+      "rule": "R2-separators-ignored",
+      "input": "a--",
+      "expected": {
+        "normalized": "A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-56",
+      "rule": "R2-separators-ignored",
+      "input": "Baa",
+      "expected": {
+        "normalized": "BAA",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-57",
+      "rule": "R2-separators-ignored",
+      "input": "BaB",
+      "expected": {
+        "normalized": "BAB",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-58",
+      "rule": "R2-separators-ignored",
+      "input": "Ba7",
+      "expected": {
+        "normalized": "BA7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-59",
+      "rule": "R2-separators-ignored",
+      "input": "Ba ",
+      "expected": {
+        "normalized": "BA",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-60",
+      "rule": "R2-separators-ignored",
+      "input": "Ba-",
+      "expected": {
+        "normalized": "BA",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-61",
+      "rule": "R2-separators-ignored",
+      "input": "BBa",
+      "expected": {
+        "normalized": "BBA",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-62",
+      "rule": "R2-separators-ignored",
+      "input": "BBB",
+      "expected": {
+        "normalized": "BBB",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-63",
+      "rule": "R2-separators-ignored",
+      "input": "BB7",
+      "expected": {
+        "normalized": "BB7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-64",
+      "rule": "R2-separators-ignored",
+      "input": "BB ",
+      "expected": {
+        "normalized": "BB",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-65",
+      "rule": "R2-separators-ignored",
+      "input": "BB-",
+      "expected": {
+        "normalized": "BB",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-66",
+      "rule": "R2-separators-ignored",
+      "input": "B7a",
+      "expected": {
+        "normalized": "B7A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-67",
+      "rule": "R2-separators-ignored",
+      "input": "B7B",
+      "expected": {
+        "normalized": "B7B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-68",
+      "rule": "R2-separators-ignored",
+      "input": "B77",
+      "expected": {
+        "normalized": "B77",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-69",
+      "rule": "R2-separators-ignored",
+      "input": "B7 ",
+      "expected": {
+        "normalized": "B7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-70",
+      "rule": "R2-separators-ignored",
+      "input": "B7-",
+      "expected": {
+        "normalized": "B7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-71",
+      "rule": "R2-separators-ignored",
+      "input": "B a",
+      "expected": {
+        "normalized": "BA",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-72",
+      "rule": "R2-separators-ignored",
+      "input": "B B",
+      "expected": {
+        "normalized": "BB",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-73",
+      "rule": "R2-separators-ignored",
+      "input": "B 7",
+      "expected": {
+        "normalized": "B7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-74",
+      "rule": "R2-separators-ignored",
+      "input": "B  ",
+      "expected": {
+        "normalized": "B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-75",
+      "rule": "R2-separators-ignored",
+      "input": "B -",
+      "expected": {
+        "normalized": "B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-76",
+      "rule": "R2-separators-ignored",
+      "input": "B-a",
+      "expected": {
+        "normalized": "BA",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-77",
+      "rule": "R2-separators-ignored",
+      "input": "B-B",
+      "expected": {
+        "normalized": "BB",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-78",
+      "rule": "R2-separators-ignored",
+      "input": "B-7",
+      "expected": {
+        "normalized": "B7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-79",
+      "rule": "R2-separators-ignored",
+      "input": "B- ",
+      "expected": {
+        "normalized": "B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-80",
+      "rule": "R2-separators-ignored",
+      "input": "B--",
+      "expected": {
+        "normalized": "B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-81",
+      "rule": "R2-separators-ignored",
+      "input": "7aa",
+      "expected": {
+        "normalized": "7AA",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-82",
+      "rule": "R2-separators-ignored",
+      "input": "7aB",
+      "expected": {
+        "normalized": "7AB",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-83",
+      "rule": "R2-separators-ignored",
+      "input": "7a7",
+      "expected": {
+        "normalized": "7A7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-84",
+      "rule": "R2-separators-ignored",
+      "input": "7a ",
+      "expected": {
+        "normalized": "7A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-85",
+      "rule": "R2-separators-ignored",
+      "input": "7a-",
+      "expected": {
+        "normalized": "7A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-86",
+      "rule": "R2-separators-ignored",
+      "input": "7Ba",
+      "expected": {
+        "normalized": "7BA",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-87",
+      "rule": "R2-separators-ignored",
+      "input": "7BB",
+      "expected": {
+        "normalized": "7BB",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-88",
+      "rule": "R2-separators-ignored",
+      "input": "7B7",
+      "expected": {
+        "normalized": "7B7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-89",
+      "rule": "R2-separators-ignored",
+      "input": "7B ",
+      "expected": {
+        "normalized": "7B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-90",
+      "rule": "R2-separators-ignored",
+      "input": "7B-",
+      "expected": {
+        "normalized": "7B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-91",
+      "rule": "R2-separators-ignored",
+      "input": "77a",
+      "expected": {
+        "normalized": "77A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-92",
+      "rule": "R2-separators-ignored",
+      "input": "77B",
+      "expected": {
+        "normalized": "77B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-93",
+      "rule": "R2-separators-ignored",
+      "input": "777",
+      "expected": {
+        "normalized": "777",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-94",
+      "rule": "R2-separators-ignored",
+      "input": "77 ",
+      "expected": {
+        "normalized": "77",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-95",
+      "rule": "R2-separators-ignored",
+      "input": "77-",
+      "expected": {
+        "normalized": "77",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-96",
+      "rule": "R2-separators-ignored",
+      "input": "7 a",
+      "expected": {
+        "normalized": "7A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-97",
+      "rule": "R2-separators-ignored",
+      "input": "7 B",
+      "expected": {
+        "normalized": "7B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-98",
+      "rule": "R2-separators-ignored",
+      "input": "7 7",
+      "expected": {
+        "normalized": "77",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-99",
+      "rule": "R2-separators-ignored",
+      "input": "7  ",
+      "expected": {
+        "normalized": "7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-100",
+      "rule": "R2-separators-ignored",
+      "input": "7 -",
+      "expected": {
+        "normalized": "7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-101",
+      "rule": "R2-separators-ignored",
+      "input": "7-a",
+      "expected": {
+        "normalized": "7A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-102",
+      "rule": "R2-separators-ignored",
+      "input": "7-B",
+      "expected": {
+        "normalized": "7B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-103",
+      "rule": "R2-separators-ignored",
+      "input": "7-7",
+      "expected": {
+        "normalized": "77",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-104",
+      "rule": "R2-separators-ignored",
+      "input": "7- ",
+      "expected": {
+        "normalized": "7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-105",
+      "rule": "R2-separators-ignored",
+      "input": "7--",
+      "expected": {
+        "normalized": "7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-106",
+      "rule": "R2-separators-ignored",
+      "input": " aa",
+      "expected": {
+        "normalized": "AA",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-107",
+      "rule": "R2-separators-ignored",
+      "input": " aB",
+      "expected": {
+        "normalized": "AB",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-108",
+      "rule": "R2-separators-ignored",
+      "input": " a7",
+      "expected": {
+        "normalized": "A7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-109",
+      "rule": "R2-separators-ignored",
+      "input": " a ",
+      "expected": {
+        "normalized": "A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-110",
+      "rule": "R2-separators-ignored",
+      "input": " a-",
+      "expected": {
+        "normalized": "A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-111",
+      "rule": "R2-separators-ignored",
+      "input": " Ba",
+      "expected": {
+        "normalized": "BA",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-112",
+      "rule": "R2-separators-ignored",
+      "input": " BB",
+      "expected": {
+        "normalized": "BB",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-113",
+      "rule": "R2-separators-ignored",
+      "input": " B7",
+      "expected": {
+        "normalized": "B7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-114",
+      "rule": "R2-separators-ignored",
+      "input": " B ",
+      "expected": {
+        "normalized": "B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-115",
+      "rule": "R2-separators-ignored",
+      "input": " B-",
+      "expected": {
+        "normalized": "B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-116",
+      "rule": "R2-separators-ignored",
+      "input": " 7a",
+      "expected": {
+        "normalized": "7A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-117",
+      "rule": "R2-separators-ignored",
+      "input": " 7B",
+      "expected": {
+        "normalized": "7B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-118",
+      "rule": "R2-separators-ignored",
+      "input": " 77",
+      "expected": {
+        "normalized": "77",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-119",
+      "rule": "R2-separators-ignored",
+      "input": " 7 ",
+      "expected": {
+        "normalized": "7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-120",
+      "rule": "R2-separators-ignored",
+      "input": " 7-",
+      "expected": {
+        "normalized": "7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-121",
+      "rule": "R2-separators-ignored",
+      "input": "  a",
+      "expected": {
+        "normalized": "A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-122",
+      "rule": "R2-separators-ignored",
+      "input": "  B",
+      "expected": {
+        "normalized": "B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-123",
+      "rule": "R2-separators-ignored",
+      "input": "  7",
+      "expected": {
+        "normalized": "7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-124",
+      "rule": "R2-separators-ignored",
+      "input": "   ",
+      "expected": {
+        "normalized": "",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-125",
+      "rule": "R2-separators-ignored",
+      "input": "  -",
+      "expected": {
+        "normalized": "",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-126",
+      "rule": "R2-separators-ignored",
+      "input": " -a",
+      "expected": {
+        "normalized": "A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-127",
+      "rule": "R2-separators-ignored",
+      "input": " -B",
+      "expected": {
+        "normalized": "B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-128",
+      "rule": "R2-separators-ignored",
+      "input": " -7",
+      "expected": {
+        "normalized": "7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-129",
+      "rule": "R2-separators-ignored",
+      "input": " - ",
+      "expected": {
+        "normalized": "",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-130",
+      "rule": "R2-separators-ignored",
+      "input": " --",
+      "expected": {
+        "normalized": "",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-131",
+      "rule": "R2-separators-ignored",
+      "input": "-aa",
+      "expected": {
+        "normalized": "AA",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-132",
+      "rule": "R2-separators-ignored",
+      "input": "-aB",
+      "expected": {
+        "normalized": "AB",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-133",
+      "rule": "R2-separators-ignored",
+      "input": "-a7",
+      "expected": {
+        "normalized": "A7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-134",
+      "rule": "R2-separators-ignored",
+      "input": "-a ",
+      "expected": {
+        "normalized": "A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-135",
+      "rule": "R2-separators-ignored",
+      "input": "-a-",
+      "expected": {
+        "normalized": "A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-136",
+      "rule": "R2-separators-ignored",
+      "input": "-Ba",
+      "expected": {
+        "normalized": "BA",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-137",
+      "rule": "R2-separators-ignored",
+      "input": "-BB",
+      "expected": {
+        "normalized": "BB",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-138",
+      "rule": "R2-separators-ignored",
+      "input": "-B7",
+      "expected": {
+        "normalized": "B7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-139",
+      "rule": "R2-separators-ignored",
+      "input": "-B ",
+      "expected": {
+        "normalized": "B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-140",
+      "rule": "R2-separators-ignored",
+      "input": "-B-",
+      "expected": {
+        "normalized": "B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-141",
+      "rule": "R2-separators-ignored",
+      "input": "-7a",
+      "expected": {
+        "normalized": "7A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-142",
+      "rule": "R2-separators-ignored",
+      "input": "-7B",
+      "expected": {
+        "normalized": "7B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-143",
+      "rule": "R2-separators-ignored",
+      "input": "-77",
+      "expected": {
+        "normalized": "77",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-144",
+      "rule": "R2-separators-ignored",
+      "input": "-7 ",
+      "expected": {
+        "normalized": "7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-145",
+      "rule": "R2-separators-ignored",
+      "input": "-7-",
+      "expected": {
+        "normalized": "7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-146",
+      "rule": "R2-separators-ignored",
+      "input": "- a",
+      "expected": {
+        "normalized": "A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-147",
+      "rule": "R2-separators-ignored",
+      "input": "- B",
+      "expected": {
+        "normalized": "B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-148",
+      "rule": "R2-separators-ignored",
+      "input": "- 7",
+      "expected": {
+        "normalized": "7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-149",
+      "rule": "R2-separators-ignored",
+      "input": "-  ",
+      "expected": {
+        "normalized": "",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-150",
+      "rule": "R2-separators-ignored",
+      "input": "- -",
+      "expected": {
+        "normalized": "",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-151",
+      "rule": "R2-separators-ignored",
+      "input": "--a",
+      "expected": {
+        "normalized": "A",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-152",
+      "rule": "R2-separators-ignored",
+      "input": "--B",
+      "expected": {
+        "normalized": "B",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-153",
+      "rule": "R2-separators-ignored",
+      "input": "--7",
+      "expected": {
+        "normalized": "7",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-154",
+      "rule": "R2-separators-ignored",
+      "input": "-- ",
+      "expected": {
+        "normalized": "",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-155",
+      "rule": "R2-separators-ignored",
+      "input": "---",
+      "expected": {
+        "normalized": "",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-156",
+      "rule": "R3-valid-is-normal",
+      "input": "abcd",
+      "expected": {
+        "normalized": "ABCD",
+        "valid": true
+      }
+    },
+    {
+      "id": "row-157",
+      "rule": "R3-valid-is-normal",
+      "input": "save-10",
+      "expected": {
+        "normalized": "SAVE10",
+        "valid": true
+      }
+    },
+    {
+      "id": "row-158",
+      "rule": "R2-separators-ignored",
+      "input": "ABC",
+      "expected": {
+        "normalized": "ABC",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-159",
+      "rule": "R2-separators-ignored",
+      "input": "123456789",
+      "expected": {
+        "normalized": "123456789",
+        "valid": false
+      }
+    },
+    {
+      "id": "row-160",
+      "rule": "R3-valid-is-normal",
+      "input": " winter ",
+      "expected": {
+        "normalized": "WINTER",
+        "valid": true
+      }
+    },
+    {
+      "id": "row-161",
+      "rule": "R3-valid-is-normal",
+      "input": "x--y12",
+      "expected": {
+        "normalized": "XY12",
+        "valid": true
+      }
+    }
+  ]
+}

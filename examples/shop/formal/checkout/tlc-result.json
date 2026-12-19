@@ -3,7 +3,7 @@
   "model": "Checkout",
   "model_sha256": "5fb31174fa0e3f4a0cdb436fe21c84389c049bd9ee3b73a380f52e1c87b238be",
   "tool": "TLC2 Version 2.19 of 08 August 2024 (rev: 5a47802)",
-  "checked_at": "2026-12-18T13:32:33Z",
+  "checked_at": "2026-12-19T12:41:13Z",
   "configs": [
     { "config": "configs/current-P1.cfg", "role": "current", "expected": "violation", "expected_property": "NoDuplicateOrder", "actual": "violation", "actual_property": "NoDuplicateOrder", "distinct_states": 13, "trace": "traces/current-P1.json", "trace_sha256": "08a247527fbddaf0b384203838f498f63959d59b4265b108af443f20f95e6a5b" },
     { "config": "configs/current-P2.cfg", "role": "current", "expected": "pass", "expected_property": null, "actual": "pass", "actual_property": null, "distinct_states": 40, "trace": null, "trace_sha256": null },

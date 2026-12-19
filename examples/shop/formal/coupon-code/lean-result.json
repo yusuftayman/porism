@@ -3,7 +3,7 @@
   "model": "CouponCode",
   "model_sha256": "762c4ddb48bd4a9817d4f1eb90555799c62880ffc21e8159c6255bc47487cb99",
   "tool": "Lean 4.34.1",
-  "checked_at": "2026-12-18T13:32:37Z",
+  "checked_at": "2026-12-19T12:41:17Z",
   "build": "ok",
   "theorems": [
     {

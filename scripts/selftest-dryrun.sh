@@ -38,4 +38,18 @@ node "$kit/scripts/workflow-dryrun.mjs" "$kit/workflows/formal-model-component.w
 printf '{"component":"checkout","rules":[{"id":"P1-no-duplicate-order","label":"bug","severity":"high"}]}\n' >"$work/scratch/sort/checkout.json"
 node "$kit/scripts/args.mjs" live >/dev/null
 node "$kit/scripts/workflow-dryrun.mjs" "$kit/workflows/formal-live-confirm.workflow.js" "$work/ws/args/live.json"
+node "$kit/scripts/run-workflow.mjs" "$kit/workflows/formal-model-component.workflow.js" "$work/ws/args/model-1-of-1.json" \
+  --cmd "node $kit/scripts/fake-agent.mjs" --concurrency 3 --out "$work/run" --cwd "$work/pilot" 2>"$work/run.log" >/dev/null
+node -e '
+  const fs = require("fs");
+  const out = JSON.parse(fs.readFileSync(process.argv[1] + "/output.json", "utf8"));
+  const events = fs.readFileSync(process.argv[1] + "/journal.jsonl", "utf8").trim().split("\n").map(JSON.parse);
+  const started = events.filter(e => e.type === "started").length;
+  const results = events.filter(e => e.type === "result").length;
+  if (!Array.isArray(out.result.results) || started === 0 || started !== results) {
+    console.error(`run-workflow: ${started} started, ${results} results`); process.exit(1);
+  }
+  console.log(`run-workflow (fake agent CLI): ${started} agent runs, ${out.result.results.length} components, journal ok`);
+' "$work/run"
+node "$kit/scripts/save-output.mjs" model "$work/run/output.json" >/dev/null
 echo "dryrun: ok"

@@ -106,7 +106,7 @@ marker. That is the whole loop.
 
 | Tool | Version | Used for |
 |---|---|---|
-| [Claude Code](https://claude.com/claude-code) | with the Workflow tool | The three workflows in `workflows/`; the scripts, tools and adapters work without it |
+| A coding agent | Claude Code, Codex, Gemini CLI, Cursor, OpenCode … | Runs the workflows' steps; see [Agents](#agents) |
 | Java | 17+ (21 tested) | TLC |
 | [`tla2tools.jar`](https://github.com/tlaplus/tlaplus/releases) | 1.8.0 (TLC 2.19) tested | Model checking |
 | Lean 4 via [elan](https://github.com/leanprover/elan) | pinned per model in `lean-toolchain` (4.34.1 in the example) | Proofs and generated tables; no Mathlib |
@@ -118,6 +118,28 @@ Your repo's tests and linter must run from a fresh checkout with one command.
 
 Optional: `gh` (issue history), checkouts of the repos that call yours (consumer map), and the
 [chrome-devtools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) (live confirmation of web app bugs).
+
+## Agents
+
+porism is not tied to one agent. The workflows in `workflows/` are plain scripts of prompts and JSON schemas, and two
+runners execute them:
+
+| Runner | How |
+|---|---|
+| `scripts/run-workflow.mjs` | Any agent CLI with a headless mode: each step runs as one CLI call, up to `--concurrency` at once, with JSON answers checked against the step's schema |
+| Claude Code's Workflow tool | Runs the same files natively inside a Claude Code session |
+
+| `--agent` preset | Command | Status |
+|---|---|---|
+| `claude` | `claude -p --permission-mode bypassPermissions` | Tested |
+| `gemini` | `gemini --yolo` | Wired (reaches the CLI); not yet run end to end |
+| `codex` | `codex exec --full-auto -` | Not yet tested |
+| `cursor` | `cursor-agent -p --force` | Not yet tested |
+| `opencode` | `opencode run` | Not yet tested |
+
+Any other CLI works with `--cmd "<command that reads the prompt on stdin>"`. The presets let the agent edit files and
+run commands without asking, which the model steps need: run them only in the pilot and slot worktrees porism
+creates. IDE agents without a headless mode can follow [AGENTS.md](AGENTS.md).
 
 ## Test runners
 
@@ -132,8 +154,9 @@ Any other runner works once it has a known-violation helper and a sync test; see
 
 ## Run it on your repo
 
-Run every step from a Claude Code session whose working directory contains `workspaceScratch` (the Workflow tool
-reads scripts only from inside the working directory). Set `export FORMAL_KIT_CONFIG=<path to your config>` once.
+Set `export FORMAL_KIT_CONFIG=<path to your config>` once. Each workflow step below runs either through
+`scripts/run-workflow.mjs` with your agent, or through Claude Code's Workflow tool (then run from a session whose
+working directory contains `workspaceScratch`, since the tool reads scripts only from there).
 
 ### 0. Configure (30 minutes)
 
@@ -164,8 +187,15 @@ node <kit>/scripts/args.mjs install-workflows  # copies the workflows into <work
 node <kit>/scripts/args.mjs inventory          # <workspaceScratch>/args/inventory.json (--packed for large repos)
 ```
 
-Ask Claude: *run the Workflow at `<workspaceScratch>/workflows/formal-inventory.workflow.js` with the JSON of
-`args/inventory.json` as args.* When it finishes:
+Run the inventory with your agent:
+
+```bash
+node <kit>/scripts/run-workflow.mjs <workspaceScratch>/workflows/formal-inventory.workflow.js \
+  <workspaceScratch>/args/inventory.json --agent claude --cwd <pilot>
+```
+
+(or, in Claude Code: *run the Workflow at `<workspaceScratch>/workflows/formal-inventory.workflow.js` with the JSON
+of `args/inventory.json` as args*). When it finishes, pass its `output.json` on:
 
 ```bash
 node <kit>/scripts/save-output.mjs inventory <workflow output file>
@@ -192,11 +222,12 @@ A workflow runs at most 10 agents at once. For more than about 20 components, sp
 node <kit>/scripts/args.mjs model --part 1/2
 ```
 
-Start run A with `formal-model-component.workflow.js`. If consumers are configured, run A builds the consumer map
+Start run A with `formal-model-component.workflow.js` (with `run-workflow.mjs`, `--concurrency` sets how many agents
+run at once). If consumers are configured, run A builds the consumer map
 first; once its `consumers` agent has finished:
 
 ```bash
-node <kit>/scripts/save-output.mjs consumers <run A transcript dir>/journal.jsonl
+node <kit>/scripts/save-output.mjs consumers <run A dir>/journal.jsonl   # the same journal format from either runner
 node <kit>/scripts/args.mjs model --part 2/2 --consumers <scratch>/consumers.json
 ```
 
@@ -271,10 +302,11 @@ round-trips. Point `scope.since` or the inventory's `riskOrder` at those first.
 ## Repository layout
 
 ```text
-├── workflows/        # Claude Code Workflow scripts: inventory, per-component modelling, live confirmation
-├── scripts/          # Slicing, selection, slots, harvest and merged checks, workflow args, report, selftest
+├── workflows/        # The method as scripts: inventory, per-component modelling, live confirmation
+├── scripts/          # Agent runner, slicing, selection, slots, harvest and merged checks, workflow args, report, selftest
 ├── repo-files/
 │   └── formal/       # Copied into your repo: the contract README and tools/ (model-sync, ci-check, snapshot)
+├── AGENTS.md         # Instructions for any coding agent running porism
 ├── adapters/         # Known-violation helpers, sync tests and run/lint wrappers: vitest, jest, phpunit, go
 ├── examples/shop/    # The worked example; its formal/ components are the templates the agents copy
 └── docs/             # Config reference, adapter guide, the method in depth

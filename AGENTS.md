@@ -1,6 +1,6 @@
 # porism for coding agents
 
-This file is for any coding agent (Claude Code, Codex, Gemini CLI, Cursor, Copilot, OpenCode …) asked to run
+This file is for any coding agent (Claude Code, Codex, Cursor, Copilot, OpenCode …) asked to run
 porism on a repository, or to work on porism itself.
 
 ## Running porism on a repository
@@ -13,7 +13,7 @@ There are two ways to run them.
 
    ```bash
    node scripts/run-workflow.mjs workflows/formal-model-component.workflow.js <args.json> --agent claude
-   node scripts/run-workflow.mjs <workflow> <args.json> --agent codex      # or gemini, cursor, opencode
+   node scripts/run-workflow.mjs <workflow> <args.json> --agent codex      # or cursor, opencode
    node scripts/run-workflow.mjs <workflow> <args.json> --cmd "<any command that reads the prompt on stdin>"
    ```
 

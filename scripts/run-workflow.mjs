@@ -16,8 +16,7 @@ import { basename, join, resolve } from 'node:path';
 // steps need; run them only inside the pilot and slot worktrees the kit creates.
 export const PRESETS = {
     claude: 'claude -p --permission-mode bypassPermissions',
-    codex: 'codex exec --full-auto -',
-    gemini: 'gemini --yolo',
+    codex: 'codex exec --sandbox workspace-write -',
     cursor: 'cursor-agent -p --force',
     opencode: 'opencode run',
 };

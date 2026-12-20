@@ -2,6 +2,10 @@
 
 > *Porism (Greek πόρισμα): a result that follows from a proof.* Here, tests that follow from formal models.
 
+<p align="center">
+  <img src="docs/media/porism.gif" width="800" alt="A coding agent turns code into a TLA+ model, TLC finds the path that breaks a rule, and four checks sort each finding before it counts as a bug">
+</p>
+
 Coding agents model your code's business rules with **TLA+**, **Lean 4** and **rule tables**, check the models,
 then pin every rule to the real code with ordinary tests in your own test runner. A rule the code breaks today runs
 as a **known violation**: the suite stays green, and turns red the day someone fixes the bug.
@@ -106,7 +110,7 @@ marker. That is the whole loop.
 
 | Tool | Version | Used for |
 |---|---|---|
-| A coding agent | Claude Code, Codex, Gemini CLI, Cursor, OpenCode … | Runs the workflows' steps; see [Agents](#agents) |
+| A coding agent | Claude Code, Codex, Cursor, OpenCode … | Runs the workflows' steps; see [Agents](#agents) |
 | Java | 17+ (21 tested) | TLC |
 | [`tla2tools.jar`](https://github.com/tlaplus/tlaplus/releases) | 1.8.0 (TLC 2.19) tested | Model checking |
 | Lean 4 via [elan](https://github.com/leanprover/elan) | pinned per model in `lean-toolchain` (4.34.1 in the example) | Proofs and generated tables; no Mathlib |
@@ -131,15 +135,16 @@ runners execute them:
 
 | `--agent` preset | Command | Status |
 |---|---|---|
-| `claude` | `claude -p --permission-mode bypassPermissions` | Tested |
-| `gemini` | `gemini --yolo` | Wired (reaches the CLI); not yet run end to end |
-| `codex` | `codex exec --full-auto -` | Not yet tested |
+| `claude` | `claude -p --permission-mode bypassPermissions` | Run end to end on a sample repo: inventory, model, harvest and merged checks |
+| `codex` | `codex exec --sandbox workspace-write -` | Inventory run end to end on a sample repo; model run not yet finished |
 | `cursor` | `cursor-agent -p --force` | Not yet tested |
 | `opencode` | `opencode run` | Not yet tested |
 
 Any other CLI works with `--cmd "<command that reads the prompt on stdin>"`. The presets let the agent edit files and
 run commands without asking, which the model steps need: run them only in the pilot and slot worktrees porism
-creates. IDE agents without a headless mode can follow [AGENTS.md](AGENTS.md).
+creates. Codex's sandbox writes only to the working directory, `/tmp` and `$TMPDIR`: when `slots` lives elsewhere, use
+`--cmd "codex exec --sandbox workspace-write --add-dir <slots> -"`. IDE agents without a headless mode can follow
+[AGENTS.md](AGENTS.md).
 
 ## Test runners
 
@@ -317,8 +322,9 @@ round-trips. Point `scope.since` or the inventory's `riskOrder` at those first.
 The method has been used on several production codebases in TypeScript, JavaScript, PHP and Go, where it found
 real bugs. This repository is the generalised kit: the scripts, tools, Vitest and Go adapters and the example are
 tested here (`sh scripts/selftest.sh`, also in CI), and the three workflows are executed with stub agents to check
-every prompt they build. The generalised workflows have not yet run with real agents end to end; reports from the
-first runs are welcome as issues.
+every prompt they build. The inventory and model workflows have run end to end with Claude Code on a small sample
+repo, where they found a planted race and one more real bug; see [Agents](#agents) for the other CLIs. Reports from
+runs on real repos are welcome as issues.
 
 ## Contributing
 

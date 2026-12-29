@@ -17,7 +17,7 @@ func Rule(t testing.TB, holds bool, knownViolation, detail string) {
 		assert.Truef(t, holds, "rule broken: %s", detail)
 	case holds:
 		assert.Failf(t, "known violation no longer reproduces",
-			"%s: clear knownViolation and mark the rule holds in its manifest: %s", knownViolation, detail)
+			"%s: this case no longer breaks the rule: drop its marker, and set the rule to holds in its manifest once no case needs one: %s", knownViolation, detail)
 	default:
 		t.Logf("known violation %s reproduced: %s", knownViolation, detail)
 	}

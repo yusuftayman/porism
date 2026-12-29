@@ -153,6 +153,15 @@ Every runner gets the same contract: with no marker the rule must hold; with a m
 and the check fails, naming the rule, the day the code is fixed. The fix removes the marker from the table row and
 the spec.
 
+Mark each broken case on its own, never several behind one marker: a fix may cover only some of them. The rule stays
+`violated` while one case is still marked. `check` compares the two: a violated rule needs a marked row or test, and a
+rule that holds may have none. In Go and PHP it sees a marker when the rule id is on the line of the helper call or of
+a name that starts with `known`.
+
+`check` reads the tests but does not run them. `node formal/tools/model-sync.mjs check-run <report>...` fails when a
+pinned test was skipped, failed or missing from a full run. It reads `go test -json` output and the JSON reports of
+Vitest and Jest (`--reporter=json`, `--json`), not PHPUnit's.
+
 | Runner | Helper |
 |---|---|
 | Vitest | `it.fails(...)` |

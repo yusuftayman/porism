@@ -10,16 +10,14 @@ const check = rule => {
         expect(shippingFee(row.input), row.id).toBe(row.expected.fee);
     });
 };
-const checkKnown = rule => {
-    rowsOf(rule).filter(row => row.known_violation).forEach(row => {
-        expect(shippingFee(row.input), `${row.id}: ${row.known_violation.finding}`).toBe(row.expected.fee);
-    });
-};
+const known = table.rows.filter(row => row.known_violation).map(row => [`${row.rule}: known violation ${row.id}`, row]);
 
 describe('shipping-fee rule table', () => {
     it('R1-domestic-standard-fee: every row', () => check('R1-domestic-standard-fee'));
     it('R2-free-from-threshold: every row', () => check('R2-free-from-threshold'));
-    it.fails('R2-free-from-threshold: known violation rows', () => checkKnown('R2-free-from-threshold'));
+    it.fails.each(known)('%s', (_title, row) => {
+        expect(shippingFee(row.input), row.known_violation.finding).toBe(row.expected.fee);
+    });
     it('R3-members-ship-free-domestic: every row', () => check('R3-members-ship-free-domestic'));
     it('R4-international-flat-fee: every row', () => check('R4-international-flat-fee'));
     it('covers every rule of the table', () => {

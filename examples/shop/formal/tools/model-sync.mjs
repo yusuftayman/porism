@@ -153,6 +153,22 @@ const testExists = (file, title) => {
 
 /**
  * @param {string} componentDir
+ * @param {object} manifest
+ * @param {object} rule
+ * @returns {boolean}
+ */
+const hasKnownViolation = (componentDir, manifest, rule) => {
+    const id = escapeRegExp(rule.id);
+    const marker = new RegExp(`(?:\\.fails|itFails)(?:\\.each\\(.*\\))?\\(\\s*['"\`]${id}(?![\\w-])|(?:\\bknown|Rule\\(|FormalRule::check\\().*['"]${id}['"]`, 'i');
+    const inTable = (manifest.tables || []).map(table => join(componentDir, table.file)).filter(path => existsSync(path))
+        .some(path => (readJson(path).rows || []).some(row => row.rule === rule.id && row.known_violation));
+
+    return inTable || (rule.tests || []).map(test => join(REPO_ROOT, test.file)).filter(path => existsSync(path))
+        .some(path => marker.test(readFileSync(path, 'utf8')));
+};
+
+/**
+ * @param {string} componentDir
  * @returns {string[]}
  */
 export const checkComponent = componentDir => {
@@ -256,6 +272,14 @@ export const checkComponent = componentDir => {
 
         tests.filter(test => !testExists(test.file, test.title))
             .forEach(test => fail(`check 3: rule ${rule.id} points at a missing test: ${test.file} "${test.title}"`));
+
+        const marked = hasKnownViolation(componentDir, manifest, rule);
+
+        if (rule.status === 'violated' && tests.length > 0 && !marked) {
+            fail(`check 3: rule ${rule.id} is violated, but no table row or test marks it as a known violation`);
+        } else if (rule.status === 'holds' && marked) {
+            fail(`check 3: rule ${rule.id} holds, but a table row or test still marks it as a known violation`);
+        }
     });
 
     (manifest.goals || []).forEach(goal => {
@@ -391,6 +415,67 @@ export const checkE2e = reportPath => {
     });
 
     return problems;
+};
+
+/**
+ * @param {string} reportPath `go test -json` output, or a Vitest or Jest JSON report
+ * @returns {{ matches: (test: { file: string, title: string }) => boolean, status: string }[]}
+ */
+const testOutcomes = reportPath => {
+    const text = readFileSync(reportPath, 'utf8');
+    const lines = nonEmptyLines(text);
+
+    if (lines.length > 0 && /^\{.*"Action":/.test(lines[0])) {
+        return lines.filter(line => line.startsWith('{')).map(line => JSON.parse(line))
+            .filter(event => event.Test && ['pass', 'fail', 'skip'].includes(event.Action))
+            .map(event => ({
+                matches: test => {
+                    const dir = toPosix(dirname(test.file));
+                    const pkgMatches = dir === '.' || `/${event.Package}`.endsWith(`/${dir}`);
+
+                    return pkgMatches && (event.Test === test.title || event.Test.split('/').includes(test.title));
+                },
+                status: event.Action === 'pass' ? 'passed' : event.Action,
+            }));
+    }
+
+    const report = JSON.parse(text);
+
+    if (!Array.isArray(report.testResults)) {
+        throw new Error(`${reportPath} is neither go test -json output nor a Vitest or Jest JSON report`);
+    }
+
+    return report.testResults.flatMap(suite => (suite.assertionResults || []).map(entry => ({
+        matches: test => toPosix(suite.name).endsWith(`/${test.file}`) && entry.title.includes(test.title),
+        status: entry.status,
+    })));
+};
+
+/**
+ * @param {string[]} reportPaths
+ * @returns {string[]}
+ */
+export const checkRun = reportPaths => {
+    if (reportPaths.length === 0) {
+        throw new Error('check-run needs at least one test report');
+    }
+
+    const outcomes = reportPaths.flatMap(testOutcomes);
+
+    return componentDirs().flatMap(dir => {
+        const manifest = readJson(join(dir, 'manifest.json'));
+        const pins = [...(manifest.rules || []), ...(manifest.goals || [])]
+            .flatMap(entry => (entry.tests || [entry.test]).filter(Boolean).map(test => ({ id: entry.id, test })))
+            .filter(({ test }) => !SYNC.e2ePrefix || !test.file.startsWith(SYNC.e2ePrefix));
+
+        return pins.flatMap(({ id, test }) => {
+            const statuses = outcomes.filter(outcome => outcome.matches(test)).map(outcome => outcome.status);
+            const bad = [...new Set(statuses.filter(status => status !== 'passed'))];
+            const where = `formal/${basename(dir)}: check 5: ${id}: ${test.file} "${test.title}"`;
+
+            return statuses.length === 0 ? [`${where} did not run`] : bad.length > 0 ? [`${where} did not pass: ${bad.join(', ')}`] : [];
+        });
+    });
 };
 
 /**
@@ -653,8 +738,8 @@ const main = argv => {
         return 0;
     }
 
-    if (command === 'check' || command === 'check-e2e') {
-        const problems = command === 'check' ? checkAll(args[0]) : checkE2e(args[0]);
+    if (command === 'check' || command === 'check-e2e' || command === 'check-run') {
+        const problems = command === 'check' ? checkAll(args[0]) : command === 'check-run' ? checkRun(args) : checkE2e(args[0]);
 
         problems.forEach(problem => process.stderr.write(`FAIL ${problem}\n`));
         process.stdout.write(`model-sync ${command}: ${problems.length === 0 ? 'ok' : `${problems.length} problem(s)`}\n`);
@@ -663,7 +748,7 @@ const main = argv => {
     }
 
     process.stderr.write([
-        'usage: model-sync.mjs hash <dir> | seal-table <file>... | seal-test <spec> <component-dir> <trace> | check [dir] | check-e2e <report.json>',
+        'usage: model-sync.mjs hash <dir> | seal-table <file>... | seal-test <spec> <component-dir> <trace> | check [dir] | check-e2e <report.json> | check-run <report>...',
         '       model-sync.mjs owner <path>... | impact [--base <ref> | --staged | --worktree] [--declarations-env <VAR>] [--warn-only] [--json]',
         '       model-sync.mjs ci-plan [--base <ref> | --all]',
     ].join('\n') + '\n');

@@ -21,7 +21,7 @@ final class FormalRule
 
         Assert::assertFalse(
             $holds,
-            "Known violation {$knownViolation} no longer reproduces; the code was fixed, so drop the marker from the row and the table. {$detail}",
+            "Known violation {$knownViolation} no longer reproduces; this case no longer breaks the rule: drop its marker, and set the rule to holds in its manifest once no case needs one. {$detail}",
         );
     }
 }

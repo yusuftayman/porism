@@ -97,7 +97,7 @@ plus a list of findings with severity, the user's steps, evidence and the fix, a
 
 ```bash
 cd examples/shop && npm ci
-npm test                                                   # 351 passed, 2 expected fail (the two bugs)
+npm test                                                   # 363 passed, 2 expected fail (the two bugs)
 node formal/tools/model-sync.mjs check                     # model-sync check: ok
 TLA2TOOLS=/path/to/tla2tools.jar sh formal/checkout/run.sh # 8 configs, every verdict as expected
 PATH=$HOME/.elan/bin:$PATH sh formal/coupon-code/run.sh    # 4 theorems, no sorry, standard axioms only

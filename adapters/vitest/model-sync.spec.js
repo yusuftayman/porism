@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
-    FORMAL_ROOT, SYNC, checkAll, checkComponent, checkE2e, expandModelFiles, impactOf, impactProblems, ownerIndex, parseDeclarations,
+    FORMAL_ROOT, SYNC, checkAll, checkComponent, checkE2e, checkRun, expandModelFiles, impactOf, impactProblems, ownerIndex, parseDeclarations,
 } from '../../formal/tools/model-sync.mjs';
 
 const readJson = path => JSON.parse(readFileSync(path, 'utf8'));
@@ -80,6 +80,51 @@ describe.each(components.map(component => [component.name, component]))('check 3
         writeJson(join(copy, 'manifest.json'), manifest);
 
         expect(checkComponent(copy).some(problem => problem.includes(`check 3: rule ${rule.id}`))).toBe(true);
+    });
+
+    it.each(component.manifest.rules.filter(rule => rule.tests.length > 0).map(rule => [rule.id, rule.status]))('%s has the other status than its tests show', (id, status) => {
+        const copy = copyComponent(component.dir);
+        const manifest = readJson(join(copy, 'manifest.json'));
+
+        manifest.rules.find(rule => rule.id === id).status = status === 'holds' ? 'violated' : 'holds';
+        writeJson(join(copy, 'manifest.json'), manifest);
+
+        expect(checkComponent(copy).some(problem => problem.includes(`check 3: rule ${id}`) && problem.includes('known violation'))).toBe(true);
+    });
+});
+
+const pinned = components.flatMap(({ manifest }) => [...manifest.rules, ...(manifest.goals || [])])
+    .flatMap(entry => entry.tests || [entry.test]).filter(test => test && !(SYNC.e2ePrefix && test.file.startsWith(SYNC.e2ePrefix)));
+
+describe.runIf(pinned.length > 0)('check 5: pinned tests in the test report', () => {
+    const report = write => {
+        const dir = mkdtempSync(join(tmpdir(), 'model-sync-run-'));
+
+        copies.push(dir);
+        write(join(dir, 'report.json'));
+
+        return [join(dir, 'report.json')];
+    };
+    const vitest = status => report(path => writeJson(path, {
+        testResults: pinned.map(test => ({ name: `/repo/${test.file}`, assertionResults: [{ title: test.title, status }] })),
+    }));
+    const go = action => report(path => writeFileSync(path, pinned
+        .map(test => JSON.stringify({ Action: action, Package: `example.com/repo/${test.file.replace(/\/[^/]+$/, '')}`, Test: test.title })).join('\n')));
+
+    it('passes when every pinned test passed', () => {
+        expect(checkRun(vitest('passed'))).toEqual([]);
+        expect(checkRun(go('pass'))).toEqual([]);
+    });
+
+    it('fails when a pinned test was skipped or failed', () => {
+        expect(checkRun(vitest('skipped'))).toHaveLength(pinned.length);
+        expect(checkRun(vitest('failed'))).toHaveLength(pinned.length);
+        expect(checkRun(go('skip'))).toHaveLength(pinned.length);
+        expect(checkRun(go('fail'))).toHaveLength(pinned.length);
+    });
+
+    it('fails when a pinned test did not run', () => {
+        expect(checkRun(report(path => writeJson(path, { testResults: [] }))).every(problem => problem.includes('did not run'))).toBe(true);
     });
 });
 
